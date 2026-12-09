@@ -545,3 +545,96 @@
     }
   }
 }
+
+/* ============================================================
+   PORTFOLIO THEME SYSTEM
+   Dark mode remains the default.
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+}
+
+/* Clean, soft light theme */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-background: #f7f9fc;
+  --color-foreground: #172338;
+
+  --color-card: #ffffff;
+
+  --color-primary: #397ce0;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #eaf0f8;
+  --color-secondary-foreground: #2866b2;
+
+  --color-muted: #edf2f8;
+  --color-muted-foreground: #64748b;
+
+  --color-border: #dce4ef;
+
+  --color-highlight: #7658dc;
+  --color-surface: #f0f4fa;
+}
+
+/* Smooth theme transition */
+html,
+body,
+#root {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+
+/* Softer ambient glows in light mode */
+:root[data-theme="light"] body::before {
+  background: radial-gradient(
+    circle,
+    rgba(57, 124, 224, 0.11) 0%,
+    rgba(34, 211, 238, 0.045) 35%,
+    transparent 72%
+  );
+}
+
+:root[data-theme="light"] body::after {
+  background: radial-gradient(
+    circle,
+    rgba(118, 88, 220, 0.09) 0%,
+    rgba(57, 124, 224, 0.04) 38%,
+    transparent 72%
+  );
+}
+
+/* Theme-aware highlight cards */
+:root[data-theme="light"] .highlight-card {
+  border-color: var(--color-border);
+}
+
+/* Theme-aware form controls */
+:root[data-theme="light"] input,
+:root[data-theme="light"] textarea,
+:root[data-theme="light"] select {
+  color: var(--color-foreground);
+}
+
+/* Keep focus visible in both themes */
+:root[data-theme="light"] button:focus-visible,
+:root[data-theme="light"] a:focus-visible,
+:root[data-theme="light"] input:focus-visible,
+:root[data-theme="light"] textarea:focus-visible {
+  outline-color: var(--color-primary);
+}
+
+/* Respect visitors who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  #root {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}

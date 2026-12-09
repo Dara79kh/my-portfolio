@@ -103,7 +103,7 @@ export const About = () => {
 
             <h2 className="text-4xl md:text-5xl font-bold leading-tight animate-fade-in animation-delay-100 text-secondary-foreground">
               {t("about.title1")}
-              <span className="font-serif italic font-normal text-white">
+              <span className="font-serif italic font-normal text-foreground">
                 {" "}
                 {t("about.title2")}
               </span>
@@ -153,7 +153,7 @@ export const About = () => {
                   </div>
 
                   {/* Title */}
-                  <h3 className="relative z-10 text-lg font-semibold mb-2 transition-colors duration-300 group-hover:text-white">
+                  <h3 className="relative z-10 text-lg font-semibold mb-2 transition-colors duration-300 group-hover:text-foreground">
                     {t(`about.highlights.${item.key}.title`)}
                   </h3>
 

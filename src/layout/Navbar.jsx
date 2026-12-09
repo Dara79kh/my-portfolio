@@ -1,4 +1,4 @@
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { Button } from "../components/Button";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -17,6 +17,10 @@ export const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
+  const [theme, setTheme] = useState(() => {
+    return document.documentElement.dataset.theme || "dark";
+  });
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
@@ -27,6 +31,37 @@ export const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((current) => (current === "dark" ? "light" : "dark"));
+  };
+
+  const ThemeToggle = () => (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+      title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-300 hover:border-primary/50 hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+    >
+      {theme === "dark" ? (
+        <Sun
+          size={19}
+          className="transition-transform duration-500 hover:rotate-45"
+        />
+      ) : (
+        <Moon
+          size={19}
+          className="transition-transform duration-500 hover:-rotate-12"
+        />
+      )}
+    </button>
+  );
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
@@ -36,19 +71,19 @@ export const Navbar = () => {
       <nav className="container mx-auto flex items-center justify-between px-4 sm:px-6">
         <a
           href="#"
-          className="shrink-0 text-xl font-bold tracking-tight hover:text-primary"
+          className="shrink-0 text-xl font-bold tracking-tight text-foreground hover:text-primary"
         >
           Lihuo<span className="text-primary">.</span>
         </a>
 
-        {/* Desktop Nav */}
+        {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-1">
           <div className="glass flex items-center gap-1 rounded-full px-2 py-1">
             {navLinks.map((link) => (
               <a
                 href={link.href}
                 key={link.href}
-                className="rounded-full px-4 py-2 text-sm text-muted-foreground hover:bg-surface hover:text-foreground"
+                className="rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
               >
                 {t(link.key)}
               </a>
@@ -56,8 +91,9 @@ export const Navbar = () => {
           </div>
         </div>
 
-        {/* Desktop CTA + Language */}
+        {/* Desktop Controls */}
         <div className="hidden md:flex items-center gap-3">
+          <ThemeToggle />
           <LanguageSwitcher />
 
           <Button
@@ -74,11 +110,12 @@ export const Navbar = () => {
 
         {/* Mobile Controls */}
         <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
           <LanguageSwitcher />
 
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-white/[0.05]"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface"
             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMobileMenuOpen}
@@ -108,7 +145,6 @@ export const Navbar = () => {
                 className="w-full"
                 onClick={() => {
                   setIsMobileMenuOpen(false);
-
                   document.getElementById("contact")?.scrollIntoView({
                     behavior: "smooth",
                   });

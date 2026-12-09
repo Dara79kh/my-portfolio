@@ -45,6 +45,7 @@ export const LanguageSwitcher = () => {
 
   return (
     <div className="relative">
+      {/* Language Selector Button */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
@@ -52,19 +53,20 @@ export const LanguageSwitcher = () => {
           group
           flex h-10 items-center gap-2
           rounded-full
-          border border-white/10
-          bg-white/[0.035]
+          border border-border
+          bg-surface
           px-3
           text-foreground
-          shadow-[0_3px_14px_rgba(0,0,0,0.18)]
+          shadow-[0_3px_14px_rgba(0,0,0,0.08)]
           backdrop-blur-xl
           transition-all duration-300
           hover:border-primary/30
-          hover:bg-primary/[0.06]
-          hover:shadow-[0_5px_18px_rgba(32,178,166,0.12)]
+          hover:bg-primary/5
+          hover:shadow-[0_5px_18px_rgba(79,140,255,0.12)]
         "
         aria-label="Change language"
         aria-expanded={isOpen}
+        aria-haspopup="true"
       >
         <span
           className="
@@ -74,9 +76,9 @@ export const LanguageSwitcher = () => {
             shrink-0
             overflow-hidden
             rounded-[3px]
-            border border-white/20
-            bg-white/5
-            shadow-[0_1px_5px_rgba(0,0,0,0.25)]
+            border border-border
+            bg-surface
+            shadow-[0_1px_5px_rgba(0,0,0,0.12)]
           "
         >
           <CurrentFlag
@@ -106,11 +108,14 @@ export const LanguageSwitcher = () => {
         />
       </button>
 
+      {/* Language Dropdown */}
       {isOpen && (
         <>
+          {/* Outside Click Overlay */}
           <div
             className="fixed inset-0 z-40"
             onClick={() => setIsOpen(false)}
+            aria-hidden="true"
           />
 
           <div
@@ -122,20 +127,24 @@ export const LanguageSwitcher = () => {
               w-[240px]
               overflow-hidden
               rounded-[18px]
-              border border-white/[0.09]
-              bg-[#11181d]/96
+              border border-border
+              bg-card
               p-2
-              shadow-[0_16px_45px_rgba(0,0,0,0.40)]
+              shadow-[0_16px_45px_rgba(0,0,0,0.15)]
               backdrop-blur-2xl
               animate-fade-in
             "
+            role="menu"
+            aria-label="Select language"
           >
+            {/* Dropdown Heading */}
             <div className="px-3 pb-2 pt-1">
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                 {i18n.t("language.title")}
               </p>
             </div>
 
+            {/* Language Options */}
             <div className="space-y-1">
               {languages.map((language) => {
                 const active = language.code === i18n.language;
@@ -145,6 +154,8 @@ export const LanguageSwitcher = () => {
                   <button
                     key={language.code}
                     type="button"
+                    role="menuitemradio"
+                    aria-checked={active}
                     onClick={() => changeLanguage(language.code)}
                     className={`
                       group/item
@@ -160,11 +171,12 @@ export const LanguageSwitcher = () => {
                       transition-all duration-200
                       ${
                         active
-                          ? "bg-primary/[0.10] text-white"
-                          : "text-muted-foreground hover:bg-white/[0.045] hover:text-white hover:shadow-[0_3px_12px_rgba(0,0,0,0.16)]"
+                          ? "bg-primary/10 text-primary"
+                          : "text-muted-foreground hover:bg-surface hover:text-foreground"
                       }
                     `}
                   >
+                    {/* Country Flag */}
                     <span
                       className="
                         flex
@@ -175,9 +187,9 @@ export const LanguageSwitcher = () => {
                         justify-center
                         overflow-hidden
                         rounded-[4px]
-                        border border-white/[0.15]
-                        bg-white/[0.04]
-                        shadow-[0_2px_6px_rgba(0,0,0,0.28)]
+                        border border-border
+                        bg-surface
+                        shadow-[0_2px_6px_rgba(0,0,0,0.10)]
                       "
                     >
                       <Flag
@@ -195,6 +207,7 @@ export const LanguageSwitcher = () => {
                       />
                     </span>
 
+                    {/* Language Name */}
                     <div className="flex min-w-0 flex-1 flex-col justify-center">
                       <span
                         className={`text-[14px] leading-5 ${
@@ -209,6 +222,7 @@ export const LanguageSwitcher = () => {
                       </span>
                     </div>
 
+                    {/* Selected Indicator */}
                     <span
                       className={`
                         flex
@@ -219,7 +233,7 @@ export const LanguageSwitcher = () => {
                         justify-center
                         rounded-full
                         transition-all duration-200
-                        ${active ? "bg-primary/[0.12]" : "bg-transparent"}
+                        ${active ? "bg-primary/10" : "bg-transparent"}
                       `}
                     >
                       {active && (

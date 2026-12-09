@@ -33,7 +33,7 @@ export const FAQ = () => {
 
           <h2 className="mt-4 text-4xl md:text-5xl font-bold leading-tight animate-fade-in animation-delay-100">
             {t("faq.title1")}{" "}
-            <span className="font-serif italic font-normal text-white">
+            <span className="font-serif italic font-normal text-foreground">
               {t("faq.title2")}
             </span>
           </h2>

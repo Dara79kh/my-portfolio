@@ -48,7 +48,7 @@ export const Experience = () => {
             text-secondary-foreground"
           >
             {t("experience.title1")}{" "}
-            <span className="font-serif italic font-normal text-white">
+            <span className="font-serif italic font-normal text-foreground">
               {" "}
               {t("experience.title2")}
             </span>

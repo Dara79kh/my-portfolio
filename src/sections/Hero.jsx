@@ -125,7 +125,7 @@ export const Hero = () => {
                 {t("hero.title3")}
                 <br />
                 to{" "}
-                <span className="font-serif italic font-normal text-white">
+                <span className="font-serif italic font-normal text-foreground">
                   {t("hero.title4")}
                 </span>
               </h1>
@@ -232,7 +232,7 @@ export const Hero = () => {
             </p>
 
             {/* Technology Count */}
-            <div className="mt-6 inline-flex items-center gap-3 rounded-full border border-white/[0.06] bg-white/[0.025] px-4 py-2">
+            <div className="mt-6 inline-flex items-center gap-3 rounded-full border border-border bg-surface px-4 py-2">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
 
               <span className="text-xs font-medium text-muted-foreground">
@@ -262,7 +262,7 @@ export const Hero = () => {
               return (
                 <div
                   key={skill.name}
-                  className={`group relative flex min-h-[138px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0d1420]/75 px-3 py-5 text-center shadow-[0_4px_20px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 will-change-transform hover:bg-[#111d2d] hover:shadow-[0_15px_35px_rgba(79,140,255,0.10)] active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none sm:min-h-[155px] sm:rounded-3xl sm:px-4 sm:py-6 ${accentColors[idx % accentColors.length]}`}
+                  className={`group relative flex min-h-[138px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-border bg-card px-3 py-5 text-center shadow-[0_4px_20px_rgba(15,23,42,0.07)] backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-surface hover:shadow-[0_15px_35px_rgba(79,140,255,0.10)] active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none sm:min-h-[155px] sm:rounded-3xl sm:px-4 sm:py-6 ${accentColors[idx % accentColors.length]}`}
                 >
                   {/* Background Glow */}
                   <div className="pointer-events-none absolute -right-12 -top-12 h-28 w-28 rounded-full bg-primary/15 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
@@ -271,7 +271,7 @@ export const Hero = () => {
                   <div className="absolute left-1/2 top-0 h-px w-0 -translate-x-1/2 bg-gradient-to-r from-transparent via-primary to-transparent transition-all duration-500 group-hover:w-4/5" />
 
                   {/* Technology Icon */}
-                  <div className="relative z-10 mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/[0.07] bg-white/[0.035] transition-all duration-300 ease-out group-hover:scale-110 group-hover:border-primary/20 group-hover:bg-primary/[0.08] sm:h-14 sm:w-14">
+                  <div className="relative z-10 mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-surface transition-all duration-300 ease-out group-hover:scale-110 group-hover:border-primary/20 group-hover:bg-primary/10 sm:h-14 sm:w-14">
                     {skill.image ? (
                       <img
                         src={skill.image}

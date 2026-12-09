@@ -68,7 +68,7 @@ export const Testimonials = () => {
             {t("testimonials.title1")}{" "}
             <span
               className="font-serif italic 
-            font-normal text-white"
+            font-normal text-foreground"
             >
               {t("testimonials.title2")}
             </span>
