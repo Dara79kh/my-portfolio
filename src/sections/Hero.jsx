@@ -143,8 +143,8 @@ export const Hero = () => {
               </Button>
 
               <a
-                href="/my-resume-2026_zfq.pdf"
-                download="my-resume-2026_zfq.pdf"
+                href="/Lihuo Hor _Resume.pdf"
+                download="Lihuo Hor _Resume.pdf"
                 className="inline-block"
               >
                 <AnimatedBorderButton>
