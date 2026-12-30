@@ -22,6 +22,7 @@ const en = {
       title1: "Engineering",
       title2: "scalable",
       title3: "solutions, from code",
+      titleTo: "to",
       title4: "cloud.",
 
       description:
@@ -118,6 +119,8 @@ const en = {
 
       description:
         "A selection of my recent work, from complex web applications to innovative tools that solve real-world problems.",
+
+      live: "Live demo",
 
       viewAll: "View All Projects",
 

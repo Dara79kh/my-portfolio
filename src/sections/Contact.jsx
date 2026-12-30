@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/Button";
+import { Phrases } from "@/components/Phrases";
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { useTranslation } from "react-i18next";
@@ -29,7 +30,8 @@ const contactInfo = [
     icon: MapPin,
     labelKey: "location",
     value: "Mumbai, India",
-    href: "#",
+    href: "https://www.google.com/maps/search/?api=1&query=Mumbai%2C+India",
+    external: true,
   },
 ];
 
@@ -82,7 +84,7 @@ export const Contact = () => {
 
       setSubmitStatus({
         type: "success",
-        message: "Message sent successfully! I'll get back to you soon.",
+        message: t("contact.success"),
       });
 
       setFormData({
@@ -95,246 +97,136 @@ export const Contact = () => {
 
       setSubmitStatus({
         type: "error",
-        message:
-          error?.text ||
-          error?.message ||
-          "Failed to send message. Please try again later.",
+        message: t("contact.error"),
       });
     } finally {
       setIsLoading(false);
     }
   };
 
+  const updateField = (e) =>
+    setFormData((data) => ({ ...data, [e.target.name]: e.target.value }));
+
+  const isSuccess = submitStatus.type === "success";
+  const StatusIcon = isSuccess ? CheckCircle : AlertCircle;
+
   return (
-    <section id="contact" className="py-32 relative overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute top-0 left-0 w-full h-full">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-
-        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-highlight/5 rounded-full blur-3xl" />
-      </div>
-
-      <div className="relative z-10 mx-auto w-full max-w-5xl min-w-0 px-4 sm:px-6">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
-            {t("contact.label")}
-          </span>
-
-          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
-            {t("contact.title1")}{" "}
-            <span className="font-serif italic font-normal text-foreground">
-              {t("contact.title2")}
-            </span>
+    <section id="contact" className="section bg-band text-band-foreground">
+      <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <p className="mb-3 font-semibold">{t("contact.label")}</p>
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl">
+            <Phrases parts={[t("contact.title1"), t("contact.title2")]} />
           </h2>
-
-          <p className="text-muted-foreground animate-fade-in animation-delay-200">
+          <p className="mt-5 max-w-[52ch] md:text-lg">
             {t("contact.description")}
+          </p>
+
+          <ul className="mt-8 border-b border-white/35">
+            {contactInfo.map(({ icon: Icon, labelKey, value, href, external }) => (
+              <li key={labelKey} className="border-t border-white/35">
+                <a
+                  href={href}
+                  {...(external && {
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                  })}
+                  className="flex items-center gap-4 py-4 underline-offset-4 outline-white hover:underline"
+                >
+                  <Icon className="h-6 w-6 shrink-0" strokeWidth={1.7} />
+                  <span className="min-w-0">
+                    <span className="block text-sm">
+                      {t(`contact.${labelKey}`)}
+                    </span>
+                    <span className="block font-semibold [overflow-wrap:anywhere] sm:text-lg">
+                      {value}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-8 text-lg font-semibold">
+            {t("contact.availableTitle")}
+          </p>
+          <p className="mt-1 max-w-[52ch]">
+            {t("contact.availableDescription")}
           </p>
         </div>
 
-        {/* Contact Grid */}
-        <div className="grid w-full min-w-0 grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-12">
-          {/* Contact Form */}
-          <div className="glass p-8 rounded-3xl border border-primary/30 animate-fade-in animation-delay-300">
-            <form className="space-y-6" onSubmit={handleSubmit}>
-              {/* Name */}
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium mb-2"
-                >
-                  {t("contact.name")}
-                </label>
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-5 self-start rounded-lg bg-background p-5 text-foreground sm:p-8"
+        >
+          <div>
+            <label htmlFor="name" className="mb-2 block font-medium">
+              {t("contact.name")}
+            </label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autoComplete="name"
+              required
+              placeholder={t("contact.namePlaceholder")}
+              value={formData.name}
+              onChange={updateField}
+              className="field"
+            />
+          </div>
 
-                <input
-                  id="name"
-                  type="text"
-                  required
-                  placeholder={t("contact.namePlaceholder")}
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      name: e.target.value,
-                    })
-                  }
-                  className="w-full px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
-                />
-              </div>
+          <div>
+            <label htmlFor="email" className="mb-2 block font-medium">
+              {t("contact.email")}
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              placeholder={t("contact.emailPlaceholder")}
+              value={formData.email}
+              onChange={updateField}
+              className="field"
+            />
+          </div>
 
-              {/* Email */}
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium mb-2"
-                >
-                  {t("contact.email")}
-                </label>
+          <div>
+            <label htmlFor="message" className="mb-2 block font-medium">
+              {t("contact.message")}
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows={6}
+              required
+              placeholder={t("contact.messagePlaceholder")}
+              value={formData.message}
+              onChange={updateField}
+              className="field resize-y"
+            />
+          </div>
 
-                <input
-                  id="email"
-                  type="email"
-                  required
-                  placeholder={t("contact.emailPlaceholder")}
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      email: e.target.value,
-                    })
-                  }
-                  className="w-full px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
-                />
-              </div>
+          <Button className="w-full" type="submit" disabled={isLoading}>
+            {t(isLoading ? "contact.sending" : "contact.send")}
+            {!isLoading && <Send className="h-5 w-5" />}
+          </Button>
 
-              {/* Message */}
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium mb-2"
-                >
-                  {t("contact.message")}
-                </label>
-
-                <textarea
-                  id="message"
-                  rows={5}
-                  required
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      message: e.target.value,
-                    })
-                  }
-                  placeholder={t("contact.messagePlaceholder")}
-                  className="w-full px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none"
-                />
-              </div>
-
-              {/* Submit Button */}
-              <Button
-                className="w-full"
-                type="submit"
-                size="lg"
-                disabled={isLoading}
-              >
-                {isLoading ? (
-                  <>{t("contact.sending")}</>
-                ) : (
-                  <>
-                    {t("contact.send")}
-                    <Send className="w-5 h-5" />
-                  </>
-                )}
-              </Button>
-
-              {/* Status Message */}
-              {submitStatus.type && (
-                <div
-                  className={`flex items-center gap-3 p-4 rounded-xl ${
-                    submitStatus.type === "success"
-                      ? "bg-green-500/10 border border-green-500/20 text-green-400"
-                      : "bg-red-500/10 border border-red-500/20 text-red-400"
+          <div role="status">
+            {submitStatus.type && (
+              <p className="flex items-center gap-3 rounded-lg bg-surface p-4 text-[15px]">
+                <StatusIcon
+                  className={`h-5 w-5 shrink-0 ${
+                    isSuccess ? "text-green-600" : "text-red-500"
                   }`}
-                >
-                  {submitStatus.type === "success" ? (
-                    <CheckCircle className="w-5 h-5 flex-shrink-0" />
-                  ) : (
-                    <AlertCircle className="w-5 h-5 flex-shrink-0" />
-                  )}
-
-                  <p className="text-sm">{submitStatus.message}</p>
-                </div>
-              )}
-            </form>
-          </div>
-
-          {/* Contact Information */}
-          <div className="space-y-6 animate-fade-in animation-delay-400">
-            <div className="glass w-full min-w-0 rounded-3xl p-5 sm:p-8">
-              <h3 className="mb-6 text-xl font-semibold">
-                {t("contact.information")}
-              </h3>
-
-              <div className="space-y-4">
-                {contactInfo.map((item, i) => (
-                  <a
-                    key={i}
-                    href={item.href}
-                    className="
-                      group
-                      flex
-                      w-full
-                      min-w-0
-                      items-center
-                      gap-4
-                      rounded-xl
-                      p-3
-                      transition-colors
-                      hover:bg-surface
-                      sm:p-4
-                    "
-                  >
-                    {/* Icon */}
-                    <div
-                      className="
-                        flex
-                        h-12
-                        w-12
-                        min-w-12
-                        shrink-0
-                        items-center
-                        justify-center
-                        rounded-xl
-                        bg-primary/10
-                        transition-colors
-                        group-hover:bg-primary/20
-                      "
-                    >
-                      <item.icon className="h-5 w-5 shrink-0 text-primary" />
-                    </div>
-
-                    {/* Text */}
-                    <div className="min-w-0 flex-1 overflow-hidden">
-                      <div className="text-sm text-muted-foreground">
-                        {t(`contact.${item.labelKey}`)}
-                      </div>
-
-                      <div
-                        className="
-                          break-all
-                          text-sm
-                          font-medium
-                          leading-6
-                          sm:text-base
-                        "
-                      >
-                        {item.value}
-                      </div>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Availability Card */}
-            <div className="glass rounded-3xl p-8 border border-primary/30">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="w-3 h-3 bg-primary rounded-full animate-pulse" />
-
-                <span className="font-medium">
-                  {t("contact.availableTitle")}
-                </span>
-              </div>
-
-              <p className="text-muted-foreground text-sm">
-                {t("contact.availableDescription")}
+                />
+                {submitStatus.message}
               </p>
-            </div>
+            )}
           </div>
-        </div>
+        </form>
       </div>
     </section>
   );

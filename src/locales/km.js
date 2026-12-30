@@ -22,6 +22,7 @@ const km = {
       title1: "បង្កើត",
       title2: "ដំណោះស្រាយ",
       title3: "ដែលអាចពង្រីកបាន ពីកូដ",
+      titleTo: "",
       title4: "ទៅ Cloud។",
 
       description:
@@ -119,6 +120,8 @@ const km = {
 
       description:
         "គម្រោងមួយចំនួនរបស់ខ្ញុំ ចាប់ពី Web Applications ស្មុគស្មាញ រហូតដល់ Tools ទំនើបៗដែលដោះស្រាយបញ្ហាជាក់ស្តែង។",
+
+      live: "មើលគេហទំព័រ",
 
       viewAll: "មើលគម្រោងទាំងអស់",
 

@@ -1,158 +1,133 @@
-import { Menu, X, Sun, Moon } from "lucide-react";
-import { Button } from "../components/Button";
 import { useEffect, useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { LanguageSwitcher } from "../components/LanguageSwitcher";
+import { Button } from "@/components/Button";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
-const navLinks = [
-  { href: "#about", key: "nav.about" },
-  { href: "#projects", key: "nav.projects" },
-  { href: "#experience", key: "nav.experience" },
-  { href: "#testimonials", key: "nav.testimonials" },
-  { href: "#faq", key: "nav.faq" },
-];
+const navLinks = ["about", "projects", "experience", "testimonials", "faq"];
+
+const ThemeToggle = ({ theme, onToggle }) => {
+  const label = `Switch to ${theme === "dark" ? "light" : "dark"} mode`;
+  const Icon = theme === "dark" ? Sun : Moon;
+
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={label}
+      title={label}
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg transition-colors hover:bg-surface hover:text-primary"
+    >
+      <Icon size={20} />
+    </button>
+  );
+};
 
 export const Navbar = () => {
   const { t } = useTranslation();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-
-  const [theme, setTheme] = useState(() => {
-    return document.documentElement.dataset.theme || "dark";
-  });
+  const [theme, setTheme] = useState(
+    () => document.documentElement.dataset.theme || "dark",
+  );
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("portfolio-theme", theme);
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "dark" ? "#121416" : "#ffffff");
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme((current) => (current === "dark" ? "light" : "dark"));
-  };
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKeyDown = (e) => e.key === "Escape" && setIsMenuOpen(false);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMenuOpen]);
 
-  const ThemeToggle = () => (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-300 hover:border-primary/50 hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-    >
-      {theme === "dark" ? (
-        <Sun
-          size={19}
-          className="transition-transform duration-500 hover:rotate-45"
-        />
-      ) : (
-        <Moon
-          size={19}
-          className="transition-transform duration-500 hover:-rotate-12"
-        />
-      )}
-    </button>
-  );
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled ? "glass-strong py-3" : "bg-transparent py-5"
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+        isScrolled || isMenuOpen
+          ? "border-border bg-background"
+          : "border-transparent"
       }`}
     >
-      <nav className="container mx-auto flex items-center justify-between px-4 sm:px-6">
+      <nav
+        aria-label="Main"
+        className="shell flex h-16 items-center justify-between gap-4"
+      >
         <a
-          href="#"
-          className="shrink-0 text-xl font-bold tracking-tight text-foreground hover:text-primary"
+          href="#top"
+          onClick={closeMenu}
+          className="text-xl font-bold tracking-tight"
         >
           Lihuo<span className="text-primary">.</span>
         </a>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-1">
-          <div className="glass flex items-center gap-1 rounded-full px-2 py-1">
-            {navLinks.map((link) => (
-              <a
-                href={link.href}
-                key={link.href}
-                className="rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
-              >
-                {t(link.key)}
-              </a>
-            ))}
-          </div>
+        <div className="hidden items-center lg:flex">
+          {navLinks.map((id) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className="underline-draw mx-4 py-2 text-[15px] font-medium text-muted-foreground hover:text-foreground"
+            >
+              {t(`nav.${id}`)}
+            </a>
+          ))}
         </div>
 
-        {/* Desktop Controls */}
-        <div className="hidden md:flex items-center gap-3">
-          <ThemeToggle />
+        <div className="flex items-center gap-1 sm:gap-2">
+          <ThemeToggle
+            theme={theme}
+            onToggle={() => setTheme(theme === "dark" ? "light" : "dark")}
+          />
           <LanguageSwitcher />
-
-          <Button
-            size="sm"
-            onClick={() =>
-              document.getElementById("contact")?.scrollIntoView({
-                behavior: "smooth",
-              })
-            }
-          >
+          <Button href="#contact" size="sm" className="max-lg:hidden">
             {t("nav.contact")}
           </Button>
-        </div>
-
-        {/* Mobile Controls */}
-        <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
-          <LanguageSwitcher />
-
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface"
-            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isMobileMenuOpen}
+            className="flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-surface lg:hidden"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
           >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden glass-strong animate-fade-in">
-          <div className="container mx-auto flex flex-col gap-4 px-4 py-6 sm:px-6">
-            {navLinks.map((link) => (
+      {isMenuOpen && (
+        <div
+          id="mobile-menu"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-y border-border bg-background lg:hidden"
+        >
+          <div className="shell flex flex-col py-4">
+            {navLinks.map((id) => (
               <a
-                href={link.href}
-                key={link.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="py-2 text-lg text-muted-foreground transition-colors hover:text-foreground"
+                key={id}
+                href={`#${id}`}
+                onClick={closeMenu}
+                className="border-b border-border py-3.5 text-lg font-medium"
               >
-                {t(link.key)}
+                {t(`nav.${id}`)}
               </a>
             ))}
-
-            <div className="pt-2">
-              <Button
-                className="w-full"
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  document.getElementById("contact")?.scrollIntoView({
-                    behavior: "smooth",
-                  });
-                }}
-              >
-                {t("nav.contact")}
-              </Button>
-            </div>
+            <Button href="#contact" onClick={closeMenu} className="mt-5">
+              {t("nav.contact")}
+            </Button>
           </div>
         </div>
       )}

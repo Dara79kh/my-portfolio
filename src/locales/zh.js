@@ -22,6 +22,7 @@ const zh = {
       title1: "构建",
       title2: "可扩展的",
       title3: "解决方案，从代码",
+      titleTo: "",
       title4: "到云端。",
 
       description:
@@ -114,6 +115,8 @@ const zh = {
 
       description:
         "展示我近期的一些作品，从复杂的 Web 应用到解决现实问题的创新工具。",
+
+      live: "在线演示",
 
       viewAll: "查看全部项目",
 

@@ -1,640 +1,290 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap");
-
 @import "tailwindcss";
 
+/* Palette is taken from the portrait: ink, paper and vermilion. */
 @theme {
-  --font-sans: "Inter", "Noto Sans Khmer", "Noto Sans SC", sans-serif;
-  --font-khmer: "Noto Sans Khmer", sans-serif;
-  --font-chinese: "Noto Sans SC", sans-serif;
-  --font-serif: "Playfair Display", serif;
+  --font-sans: "Archivo", "Noto Sans Khmer", "Noto Sans SC", sans-serif;
 
-  --color-background: #080d16;
-  --color-foreground: #f5f7fa;
-  --color-card: #111a28;
-  --color-primary: #4f8cff;
-  --color-primary-foreground: #ffffff;
-  --color-secondary: #162235;
-  --color-secondary-foreground: #22d3ee;
-  --color-muted: #1a2638;
-  --color-muted-foreground: #94a3b8;
-  --color-border: #223047;
-  --radius: 0.75rem;
-  --color-highlight: #8b7cff;
-  --color-surface: #0d1420;
+  --color-background: #121416;
+  --color-foreground: #f3f2f0;
+  --color-card: #1b1e21;
+  --color-surface: #24282c;
+  --color-border: #363b40;
+  --color-muted-foreground: #aeb3b8;
+  --color-primary: #ff7d38;
+  /* Buttons and hover traces: the cool opposite of the vermilion */
+  --color-action: #62d0dc;
+
+  /* Contact band: identical in both themes */
+  --color-band: #c23c08;
+  --color-band-foreground: #ffffff;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-background: #ffffff;
+  --color-foreground: #17191b;
+  --color-card: #ffffff;
+  --color-surface: #f2f3f4;
+  --color-border: #d9dcdf;
+  --color-muted-foreground: #565c62;
+  --color-primary: #c23c08;
+  --color-action: #0b6b7a;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    position: relative;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
     margin: 0;
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: "Inter", "Noto Sans Khmer", "Noto Sans SC", sans-serif;
-    isolation: isolate;
+    font-family: var(--font-sans);
+    line-height: 1.6;
   }
 
-  /* ============================================================
-     GLOBAL AMBIENT BACKGROUND
-     ============================================================ */
-
-  body::before,
-  body::after {
-    content: "";
-    position: fixed;
-    pointer-events: none;
-    z-index: -1;
-    border-radius: 9999px;
-    filter: blur(120px);
-    transform: translate3d(0, 0, 0);
-    will-change: transform;
+  h1,
+  h2 {
+    font-stretch: 118%;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    text-wrap: balance;
   }
 
-  /* Top-left blue + cyan glow */
-  body::before {
-    width: 520px;
-    height: 520px;
-    top: -220px;
-    left: -180px;
-
-    background: radial-gradient(
-      circle,
-      rgba(79, 140, 255, 0.16) 0%,
-      rgba(34, 211, 238, 0.07) 35%,
-      transparent 72%
-    );
-
-    animation: ambient-glow-left 14s ease-in-out infinite;
+  /* Khmer stacks marks above and below the line, so it needs more room. */
+  :lang(km) :is(h1, h2, h3) {
+    letter-spacing: 0;
+    line-height: 1.5;
   }
 
-  /* Bottom-right violet + blue glow */
-  body::after {
-    width: 560px;
-    height: 560px;
-    right: -220px;
-    bottom: -260px;
-
-    background: radial-gradient(
-      circle,
-      rgba(139, 124, 255, 0.14) 0%,
-      rgba(79, 140, 255, 0.06) 38%,
-      transparent 72%
-    );
-
-    animation: ambient-glow-right 17s ease-in-out infinite;
-  }
-
-  #root {
-    position: relative;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    overflow-x: hidden;
-  }
-
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
+  :lang(zh) :is(h1, h2) {
+    letter-spacing: 0;
+    line-height: 1.25;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 
   button {
     cursor: pointer;
   }
 
-  input,
-  textarea,
-  select {
-    max-width: 100%;
-    font-family: inherit;
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
   }
 
-  img,
-  video,
-  svg {
-    max-width: 100%;
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
   }
+}
 
-  .font-serif {
-    font-family: "Playfair Display", serif;
-  }
+/* Registered so the border sweep can be animated. */
+@property --sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
 }
 
 @layer components {
-  /* ============================================================
-     GLASS EFFECTS
-     ============================================================ */
-
-  .glass {
-    background-color: color-mix(in srgb, var(--color-surface) 50%, transparent);
-
-    backdrop-filter: blur(16px);
-
-    border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
-  }
-
-  .glass-strong {
-    background-color: color-mix(in srgb, var(--color-surface) 80%, transparent);
-
-    backdrop-filter: blur(24px);
-
-    border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
-  }
-
-  /* ============================================================
-     TEXT GLOW
-     ============================================================ */
-
-  .glow-text {
-    text-shadow: 0 0 30px
-      color-mix(in srgb, var(--color-primary) 50%, transparent);
-  }
-
-  /* ============================================================
-     GENERAL GLOW BORDER
-     ============================================================ */
-
-  .glow-border {
-    box-shadow:
-      0 0 20px color-mix(in srgb, var(--color-primary) 20%, transparent),
-      inset 0 0 20px color-mix(in srgb, var(--color-primary) 5%, transparent);
-  }
-
-  /* ============================================================
-     SIX HIGHLIGHT CARDS
-     ============================================================ */
-
-  .highlight-card {
-    --highlight-color: #4f8cff;
-
+  /* A border that draws itself around the element on hover. */
+  .trace {
+    --trace-rest: var(--color-border);
     position: relative;
-    isolation: isolate;
-
-    border-color: rgba(255, 255, 255, 0.07);
-
-    transition:
-      transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 500ms ease,
-      background-color 500ms ease,
-      box-shadow 500ms ease;
   }
 
-  /* ============================================================
-     DESKTOP HOVER
-     ============================================================ */
-
-  .highlight-card:hover {
-    transform: translateY(-7px);
-
-    border-color: color-mix(in srgb, var(--highlight-color) 45%, transparent);
-
-    background-color: color-mix(
-      in srgb,
-      var(--color-card) 92%,
-      var(--highlight-color) 8%
-    );
-
-    box-shadow:
-      0 20px 45px color-mix(in srgb, var(--highlight-color) 10%, transparent),
-      0 0 35px color-mix(in srgb, var(--highlight-color) 7%, transparent);
-  }
-
-  /* ============================================================
-     MOBILE AUTOMATIC ACTIVE STATE
-     ============================================================ */
-
-  .highlight-card.is-mobile-active {
-    transform: translateY(-7px);
-
-    border-color: color-mix(in srgb, var(--highlight-color) 45%, transparent);
-
-    background-color: color-mix(
-      in srgb,
-      var(--color-card) 92%,
-      var(--highlight-color) 8%
-    );
-
-    box-shadow:
-      0 20px 45px color-mix(in srgb, var(--highlight-color) 10%, transparent),
-      0 0 35px color-mix(in srgb, var(--highlight-color) 7%, transparent);
-  }
-
-  /* ============================================================
-     TOP ANIMATED LINE
-     ============================================================ */
-
-  .highlight-line {
+  .trace::before {
+    content: "";
     position: absolute;
-
-    top: 0;
-    left: 10%;
-
-    width: 80%;
-    height: 1px;
-
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--highlight-color),
-      transparent
-    );
-
-    opacity: 0;
-
-    transform: scaleX(0);
-    transform-origin: center;
-
-    transition:
-      transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 400ms ease;
-  }
-
-  .highlight-card:hover .highlight-line,
-  .highlight-card.is-mobile-active .highlight-line {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-
-  /* ============================================================
-     SOFT INTERNAL COLOR GLOW
-     ============================================================ */
-
-  .highlight-glow {
-    position: absolute;
-
-    width: 130px;
-    height: 130px;
-
-    top: -70px;
-    right: -55px;
-
-    border-radius: 9999px;
-
-    background: var(--highlight-color);
-
-    opacity: 0;
-
-    filter: blur(55px);
-
+    inset: 0;
+    z-index: 1;
+    padding: 1px;
+    border-radius: inherit;
     pointer-events: none;
-
-    transition:
-      opacity 600ms ease,
-      transform 600ms ease;
-  }
-
-  .highlight-card:hover .highlight-glow,
-  .highlight-card.is-mobile-active .highlight-glow {
-    opacity: 0.13;
-    transform: scale(1.25);
-  }
-
-  /* ============================================================
-     ICON
-     ============================================================ */
-
-  .highlight-icon {
-    background: color-mix(in srgb, var(--highlight-color) 10%, transparent);
-
-    border: 1px solid
-      color-mix(in srgb, var(--highlight-color) 12%, transparent);
-
-    color: var(--highlight-color);
-
-    transition:
-      transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 400ms ease,
-      border-color 400ms ease,
-      box-shadow 400ms ease;
-  }
-
-  .highlight-card:hover .highlight-icon,
-  .highlight-card.is-mobile-active .highlight-icon {
-    transform: translateY(-2px) scale(1.06);
-
-    background: color-mix(in srgb, var(--highlight-color) 15%, transparent);
-
-    border-color: color-mix(in srgb, var(--highlight-color) 28%, transparent);
-
-    box-shadow: 0 8px 25px
-      color-mix(in srgb, var(--highlight-color) 14%, transparent);
-  }
-
-  /* ============================================================
-     BOTTOM ANIMATED LINE
-     ============================================================ */
-
-  .highlight-bottom-line {
-    position: absolute;
-
-    left: 24px;
-    right: 24px;
-    bottom: 0;
-
-    height: 1px;
-
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--highlight-color),
-      transparent
+    background: conic-gradient(
+      from -60deg,
+      var(--color-action) var(--sweep),
+      var(--trace-rest) 0
     );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    transition: --sweep 650ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
 
-    opacity: 0;
+  .trace:focus-visible::before,
+  .trace:active::before {
+    --sweep: 360deg;
+  }
 
-    transform: scaleX(0.25);
-    transform-origin: center;
+  .btn {
+    --trace-rest: color-mix(in srgb, var(--color-foreground) 32%, transparent);
+    transition: color 300ms ease;
+  }
 
+  .btn-primary {
+    --trace-rest: color-mix(in srgb, var(--color-action) 50%, transparent);
+    color: var(--color-action);
+  }
+
+  .btn svg {
+    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Underline that grows from the left */
+  .underline-draw {
+    background: linear-gradient(var(--color-action) 0 0) 0 100% / 0 1.5px
+      no-repeat;
     transition:
-      transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 500ms ease;
+      background-size 350ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 200ms ease;
   }
 
-  .highlight-card:hover .highlight-bottom-line,
-  .highlight-card.is-mobile-active .highlight-bottom-line {
-    opacity: 0.7;
-    transform: scaleX(1);
+  .cross {
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lift {
+    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Real pointers only, so hover states never stick on touch screens. */
+  @media (hover: hover) {
+    .trace:hover:not(:disabled)::before {
+      --sweep: 360deg;
+    }
+
+    .btn:hover:not(:disabled) {
+      color: var(--color-action);
+    }
+
+    .btn:hover .lucide-arrow-right {
+      transform: translateX(5px);
+    }
+
+    .btn:hover .lucide-download {
+      transform: translateY(3px);
+    }
+
+    .btn:hover :is(.lucide-arrow-up-right, .lucide-send) {
+      transform: translate(3px, -3px);
+    }
+
+    .underline-draw:hover {
+      background-size: 100% 1.5px;
+    }
+
+    .group:hover .cross {
+      transform: rotate(90deg) scale(1.5);
+    }
+
+    .group:hover .lift {
+      transform: translateY(-3px);
+    }
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: max(1.25rem, env(safe-area-inset-left));
+  }
+
+  .section {
+    padding-block: clamp(4rem, 9vw, 7.5rem);
+  }
+
+  /* Drafting marks, continued from the portrait's construction lines. */
+  .draft-line {
+    position: absolute;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--color-foreground) 16%, transparent);
+  }
+
+  .portrait-sheet {
+    background: #ffffff;
+    border-radius: 0.25rem;
+    overflow: hidden;
+  }
+
+  .cross {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--color-primary) 0 0) center / 100% 1px no-repeat,
+      linear-gradient(var(--color-primary) 0 0) center / 1px 100% no-repeat;
+  }
+
+  .field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    /* 16px stops iOS zooming the page when a field is focused */
+    font-size: 1rem;
+    color: var(--color-foreground);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    transition: border-color 200ms ease;
+  }
+
+  .field::placeholder {
+    color: var(--color-muted-foreground);
+  }
+
+  .field:focus {
+    border-color: var(--color-primary);
   }
 }
 
-@layer utilities {
-  /* ============================================================
-     FADE IN
-     ============================================================ */
+/* Motion uses only transform and opacity, so it stays off the main thread. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
 
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-      filter: blur(10px);
-    }
+/* Movement only: content is never hidden while waiting for a scroll. */
+@keyframes settle {
+  from {
+    transform: translateY(28px);
+  }
+}
 
-    to {
-      opacity: 1;
-      transform: translateY(0);
-      filter: blur(0);
-    }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  /* ============================================================
-     SLOW DRIFT
-     ============================================================ */
-
-  @keyframes slow-drift {
-    0%,
-    100% {
-      transform: translate(0, 0);
-    }
-
-    25% {
-      transform: translate(20px, -30px);
-    }
-
-    50% {
-      transform: translate(-15px, -20px);
-    }
-
-    75% {
-      transform: translate(30px, 10px);
-    }
-  }
-
-  /* ============================================================
-     FLOAT
-     ============================================================ */
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-
-  /* ============================================================
-     TECHNOLOGY MARQUEE
-     ============================================================ */
-
-  @keyframes marquee {
-    0% {
-      transform: translateX(0);
-    }
-
-    100% {
-      transform: translateX(-50%);
-    }
-  }
-
-  .animate-fade-in {
-    animation: fade-in 0.8s ease-out both;
-  }
-
-  .animate-float {
-    animation: float 4s ease-in-out infinite;
-  }
-
-  /* Slightly faster technology marquee */
-  .animate-marquee {
-    animation: marquee 24s linear infinite;
-  }
-
-  /* ============================================================
-     ANIMATION DELAYS
-     ============================================================ */
-
-  .animation-delay-100 {
-    animation-delay: 100ms;
-  }
-
-  .animation-delay-200 {
-    animation-delay: 200ms;
-  }
-
-  .animation-delay-300 {
-    animation-delay: 300ms;
-  }
-
-  .animation-delay-400 {
-    animation-delay: 400ms;
-  }
-
-  .animation-delay-500 {
-    animation-delay: 500ms;
-  }
-
-  .animation-delay-600 {
-    animation-delay: 600ms;
-  }
-
-  .animation-delay-800 {
-    animation-delay: 800ms;
-  }
-
-  /* ============================================================
-     ANIMATED BORDER
-     ============================================================ */
-
-  @keyframes animated-border {
-    0% {
-      stroke-dashoffset: 400;
-    }
-
-    100% {
-      stroke-dashoffset: -550;
-    }
-  }
-
-  .group\:hover .animated-border-path {
-    animation: animated-border 1.5s linear infinite;
-  }
-
-  .animated-border\:hover {
-    background-color: color-mix(in srgb, #4f8cff 15%, transparent);
-
-    backdrop-filter: blur(16px);
-
-    box-shadow: 0 0 20px color-mix(in srgb, #4f8cff 20%, transparent);
-  }
-
-  /* ============================================================
-     TIMELINE GLOW
-     ============================================================ */
-
-  .timeline-glow {
-    box-shadow:
-      0 0 40px color-mix(in srgb, var(--color-primary) 35%, transparent),
-      0 0 80px color-mix(in srgb, var(--color-primary) 25%, transparent);
-  }
-
-  /* ============================================================
-     BACKGROUND AMBIENT GLOW
-     ============================================================ */
-
-  @keyframes ambient-glow-left {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-
-    50% {
-      transform: translate3d(35px, 25px, 0) scale(1.08);
-    }
-  }
-
-  @keyframes ambient-glow-right {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-
-    50% {
-      transform: translate3d(-30px, -25px, 0) scale(1.06);
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
     }
   }
 }
 
-/* ============================================================
-   PORTFOLIO THEME SYSTEM
-   Dark mode remains the default.
-   ============================================================ */
-
-:root {
-  color-scheme: dark;
-}
-
-/* Clean, soft light theme */
-:root[data-theme="light"] {
-  color-scheme: light;
-
-  --color-background: #f7f9fc;
-  --color-foreground: #172338;
-
-  --color-card: #ffffff;
-
-  --color-primary: #397ce0;
-  --color-primary-foreground: #ffffff;
-
-  --color-secondary: #eaf0f8;
-  --color-secondary-foreground: #2866b2;
-
-  --color-muted: #edf2f8;
-  --color-muted-foreground: #64748b;
-
-  --color-border: #dce4ef;
-
-  --color-highlight: #7658dc;
-  --color-surface: #f0f4fa;
-}
-
-/* Smooth theme transition */
-html,
-body,
-#root {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
-  transition:
-    background-color 300ms ease,
-    color 300ms ease;
-}
-
-/* Softer ambient glows in light mode */
-:root[data-theme="light"] body::before {
-  background: radial-gradient(
-    circle,
-    rgba(57, 124, 224, 0.11) 0%,
-    rgba(34, 211, 238, 0.045) 35%,
-    transparent 72%
-  );
-}
-
-:root[data-theme="light"] body::after {
-  background: radial-gradient(
-    circle,
-    rgba(118, 88, 220, 0.09) 0%,
-    rgba(57, 124, 224, 0.04) 38%,
-    transparent 72%
-  );
-}
-
-/* Theme-aware highlight cards */
-:root[data-theme="light"] .highlight-card {
-  border-color: var(--color-border);
-}
-
-/* Theme-aware form controls */
-:root[data-theme="light"] input,
-:root[data-theme="light"] textarea,
-:root[data-theme="light"] select {
-  color: var(--color-foreground);
-}
-
-/* Keep focus visible in both themes */
-:root[data-theme="light"] button:focus-visible,
-:root[data-theme="light"] a:focus-visible,
-:root[data-theme="light"] input:focus-visible,
-:root[data-theme="light"] textarea:focus-visible {
-  outline-color: var(--color-primary);
-}
-
-/* Respect visitors who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  html,
-  body,
-  #root {
+  html {
     scroll-behavior: auto;
-    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

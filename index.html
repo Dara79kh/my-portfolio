@@ -1,10 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lihuo Hor</title>
+    <title>Lihuo Hor | Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Lihuo Hor, a Computer Science student and Full-Stack Developer working with React, Java Spring Boot, microservices and DevOps."
+    />
+    <meta name="theme-color" content="#121416" />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        if (localStorage.getItem("portfolio-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+        }
+      } catch {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Noto+Sans+Khmer:wght@400..700&family=Noto+Sans+SC:wght@400..700&display=swap"
+    />
   </head>
   <body>
     <div id="root"></div>

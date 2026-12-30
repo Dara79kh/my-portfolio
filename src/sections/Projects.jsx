@@ -1,14 +1,16 @@
 import { ArrowUpRight } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
-import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
-import { useState } from "react";
-
+import { FaGithub } from "react-icons/fa6";
 import { useTranslation } from "react-i18next";
+import { Button } from "@/components/Button";
+import { SectionHeading } from "@/components/SectionHeading";
+import { GITHUB_URL } from "@/data";
 
+// `link` is optional: leave it out until a project has a public demo.
+// `github` can point to a specific repository once it is public.
 const projects = [
   {
     key: "salon",
-    image: "/projects/project1.png",
+    image: "project-salon",
     tags: [
       "React",
       "Java",
@@ -17,142 +19,115 @@ const projects = [
       "Docker",
       "PostgreSQL",
     ],
-    link: "#",
-    github: "https://github.com/Lihuohor79-developer",
+    github: GITHUB_URL,
   },
   {
     key: "ecommerce",
-    image: "/projects/project2.png",
+    image: "project-ecommerce",
     tags: ["React", "Node.js", "Express", "PostgreSQL", "Prisma", "JWT"],
     link: "https://food-delivery-phi-pink.vercel.app/",
-    github: "https://github.com/Lihuohor79-developer",
+    github: GITHUB_URL,
   },
   {
     key: "khmerbiz",
-    image: "/projects/project3s.png",
+    image: "project-squarecg",
     tags: ["React", "AI", "JavaScript", "API Integration", "Database"],
     link: "https://square-cg.vercel.app/",
-    github: "https://github.com/Lihuohor79-developer",
+    github: GITHUB_URL,
   },
   {
     key: "portfolio",
-    image: "/projects/project4.png",
+    image: "project-portfolio",
     tags: ["React", "Tailwind CSS", "JavaScript", "Responsive Design"],
     link: "https://lihuohor-portfolio.vercel.app/",
-    github: "https://github.com/Lihuohor79-developer",
+    github: GITHUB_URL,
   },
 ];
+
+const external = { target: "_blank", rel: "noopener noreferrer" };
+
 export const Projects = () => {
   const { t } = useTranslation();
-  const [activeProject, setActiveProject] = useState(null);
-  return (
-    <section id="projects" className="py-32 relative overflow-hidden">
-      {/* Bg glows */}
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 left-0 w-64 h-64 bg-highlight/5 rounded-full blur-3xl" />
-      <div className="container mx-auto px-6 relative z-10">
-        {/* Section Header */}
-        <div className="text-center mx-auto max-w-3xl mb-16">
-          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
-            {t("projects.label")}
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
-            {t("projects.title1")}
-            <span className="font-serif italic font-normal text-foreground">
-              {" "}
-              {t("projects.title2")}
-            </span>
-          </h2>
-          <p className="text-muted-foreground animate-fade-in animation-delay-200">
-            {t("projects.description")}
-          </p>
-        </div>
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {projects.map((project, idx) => (
-            <div
-              key={idx}
-              className="group glass rounded-2xl overflow-hidden animate-fade-in md:row-span-1 cursor-pointer"
-              style={{ animationDelay: `${(idx + 1) * 100}ms` }}
-              onClick={() => {
-                if (window.innerWidth < 768) {
-                  setActiveProject(activeProject === idx ? null : idx);
-                }
-              }}
-            >
-              {/* Image */}
-              <div className="relative overflow-hidden aspect-video">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 md:group-hover:scale-110"
-                />
-                <div
-                  className="absolute inset-0 
-                bg-gradient-to-t from-card via-card/50
-                 to-transparent opacity-60"
-                />
-                {/* Overlay Links */}
-                <div
-                  className={`absolute inset-0 flex items-center justify-center gap-4 transition-opacity duration-300 ${
-                    activeProject === idx ? "opacity-100" : "opacity-0"
-                  } md:opacity-0 md:group-hover:opacity-100`}
-                >
-                  {/* Live Project */}
-                  <a
-                    href={project.link}
-                    onClick={(e) => e.stopPropagation()}
-                    className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
-                  >
-                    <ArrowUpRight className="w-5 h-5" />
-                  </a>
-                  {/* GitHub */}
-                  <a
-                    href={project.github}
-                    onClick={(e) => e.stopPropagation()}
-                    className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
-                  >
-                    <FaGithub className="w-5 h-5" />
-                  </a>
-                </div>
-              </div>
 
-              {/* Content */}
-              <div className="p-6 space-y-4">
-                <div className="flex items-start justify-between">
-                  <h3 className="text-xl font-semibold group-hover:text-primary transition-colors">
-                    {t(`projects.items.${project.key}.title`)}
-                  </h3>
-                  <ArrowUpRight
-                    className="w-5 h-5 
-                  text-muted-foreground group-hover:text-primary
-                   group-hover:translate-x-1 
-                   group-hover:-translate-y-1 transition-all"
+  return (
+    <section id="projects" className="section bg-surface">
+      <div className="shell">
+        <SectionHeading
+          label={t("projects.label")}
+          title1={t("projects.title1")}
+          title2={t("projects.title2")}
+          description={t("projects.description")}
+        />
+
+        <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
+          {projects.map((project) => {
+            const title = t(`projects.items.${project.key}.title`);
+
+            return (
+              <article
+                key={project.key}
+                className="reveal trace group flex flex-col overflow-hidden rounded-lg bg-card"
+              >
+                <div className="aspect-[2/1] overflow-hidden border-b border-border">
+                  <img
+                    src={`/images/${project.image}-1280.webp`}
+                    srcSet={`/images/${project.image}-640.webp 640w, /images/${project.image}-1280.webp 1280w`}
+                    sizes="(min-width: 1248px) 590px, (min-width: 768px) 48vw, 92vw"
+                    alt={title}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
-                <p className="text-muted-foreground text-sm">
-                  {t(`projects.items.${project.key}.description`)}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag, tagIdx) => (
-                    <span
-                      key={tagIdx}
-                      className="px-4 py-1.5 rounded-full bg-surface text-xs font-medium border border-border/50 text-muted-foreground hover:border-primary/50 hover:text-primary transition-all duration-300"
+
+                <div className="flex flex-1 flex-col p-5 sm:p-7">
+                  <h3 className="text-xl font-semibold sm:text-2xl">{title}</h3>
+                  <p className="mt-3 text-[15px] text-muted-foreground">
+                    {t(`projects.items.${project.key}.description`)}
+                  </p>
+                  <ul className="mb-6 mt-5 flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        className="rounded-md bg-surface px-2.5 py-1 text-[13px] font-medium"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto flex flex-wrap gap-3">
+                    {project.link && (
+                      <Button href={project.link} size="sm" {...external}>
+                        {t("projects.live")}
+                        <ArrowUpRight className="h-4 w-4" />
+                      </Button>
+                    )}
+                    <Button
+                      href={project.github}
+                      size="sm"
+                      variant="outline"
+                      {...external}
                     >
-                      {tag}
-                    </span>
-                  ))}
+                      <FaGithub className="h-4 w-4" />
+                      GitHub
+                    </Button>
+                  </div>
                 </div>
-              </div>
-            </div>
-          ))}
+              </article>
+            );
+          })}
         </div>
-        {/* View All CTA */}
-        <div className="text-center mt-12 animate-fade-in animation-delay-500">
-          <AnimatedBorderButton>
+
+        <div className="mt-10">
+          <Button
+            href={`${GITHUB_URL}?tab=repositories`}
+            variant="outline"
+            {...external}
+          >
             {t("projects.viewAll")}
-            <ArrowUpRight className="w-5 h-5" />
-          </AnimatedBorderButton>
+            <ArrowUpRight className="h-5 w-5" />
+          </Button>
         </div>
       </div>
     </section>

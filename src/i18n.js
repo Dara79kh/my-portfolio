@@ -35,4 +35,13 @@ i18n.use(initReactI18next).init({
   },
 });
 
+
+// Keep <html lang> in sync for screen readers and per-language typography.
+const syncLang = (language) => {
+  document.documentElement.lang = language;
+};
+
+syncLang(i18n.language);
+i18n.on("languageChanged", syncLang);
+
 export default i18n;
