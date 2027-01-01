@@ -18,7 +18,7 @@ export const Testimonials = () => {
     );
 
   return (
-    <section id="testimonials" className="section bg-surface">
+    <section id="testimonials" className="section overflow-x-clip section-tint">
       <div className="shell">
         <SectionHeading
           label={t("testimonials.label")}
@@ -26,15 +26,15 @@ export const Testimonials = () => {
           title2={t("testimonials.title2")}
         />
 
-        <Quote className="mb-5 h-10 w-10 text-primary" strokeWidth={1.5} />
+        <Quote className="reveal sketch mb-5 h-10 w-10 text-primary" strokeWidth={1.5} />
 
         {/* All quotes share one grid cell, so the height never jumps. */}
         <div className="grid" aria-live="polite">
           {testimonials.map((key, index) => (
             <figure
               key={key}
-              className={`max-w-4xl transition-opacity duration-300 [grid-area:1/1] ${
-                index === active ? "opacity-100" : "invisible opacity-0"
+              className={`max-w-4xl transition-[opacity,translate] duration-500 ease-out [grid-area:1/1] ${
+                index === active ? "opacity-100" : "invisible translate-x-8 opacity-0"
               }`}
             >
               <blockquote className="text-xl font-medium leading-relaxed md:text-2xl">

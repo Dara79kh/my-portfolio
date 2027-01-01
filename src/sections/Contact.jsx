@@ -111,9 +111,9 @@ export const Contact = () => {
   const StatusIcon = isSuccess ? CheckCircle : AlertCircle;
 
   return (
-    <section id="contact" className="section bg-band text-band-foreground">
+    <section id="contact" className="section band text-band-foreground">
       <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-16">
-        <div>
+        <div className="reveal">
           <p className="mb-3 font-semibold">{t("contact.label")}</p>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl">
             <Phrases parts={[t("contact.title1"), t("contact.title2")]} />
@@ -157,7 +157,8 @@ export const Contact = () => {
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-5 self-start rounded-lg bg-background p-5 text-foreground sm:p-8"
+          style={{ "--i": 2 }}
+          className="reveal space-y-5 self-start rounded-lg bg-background p-5 text-foreground sm:p-8"
         >
           <div>
             <label htmlFor="name" className="mb-2 block font-medium">

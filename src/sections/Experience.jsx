@@ -37,21 +37,22 @@ export const Experience = () => {
           description={t("experience.description")}
         />
 
-        <ol className="ml-1.5 border-l border-border">
+        <ol className="live ml-1.5">
           {experiences.map(({ key, technologies, current }) => (
             <li
               key={key}
-              className="reveal relative grid gap-x-10 gap-y-2 pb-12 pl-7 last:pb-0 md:grid-cols-[11rem_minmax(0,1fr)] md:pl-10"
+              className="draw relative grid gap-x-10 gap-y-2 pb-12 pl-7 last:pb-0 md:grid-cols-[11rem_minmax(0,1fr)] md:pl-10"
             >
+              <span className="grow-y absolute inset-y-0 left-0 w-px bg-border" />
               <span
-                className={`absolute -left-[7px] top-1.5 h-[13px] w-[13px] rounded-full border-2 border-primary ${
-                  current ? "bg-primary" : "bg-background"
+                className={`node absolute -left-[7px] top-1.5 h-[13px] w-[13px] rounded-full border-2 border-primary ${
+                  current ? "node-current bg-primary" : "bg-background"
                 }`}
               />
-              <p className="font-semibold text-primary">
+              <p className="enter font-semibold text-primary">
                 {t(`experience.items.${key}.period`)}
               </p>
-              <div>
+              <div className="enter" style={{ "--i": 1 }}>
                 <h3 className="text-xl font-semibold sm:text-2xl">
                   {t(`experience.items.${key}.role`)}
                 </h3>

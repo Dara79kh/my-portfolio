@@ -1,6 +1,7 @@
 const en = {
   translation: {
     nav: {
+      stack: "Stack",
       about: "About",
       projects: "Projects",
       experience: "Experience",
@@ -14,6 +15,25 @@ const en = {
       english: "English",
       khmer: "Khmer",
       chinese: "Chinese",
+    },
+
+    stack: {
+      interface: {
+        title: "Interface",
+        description: "What people see and touch.",
+      },
+      services: {
+        title: "Services",
+        description: "The logic and messaging behind it.",
+      },
+      data: {
+        title: "Data & AI",
+        description: "Where information is stored and put to use.",
+      },
+      delivery: {
+        title: "Delivery",
+        description: "How it ships and keeps running.",
+      },
     },
 
     hero: {

@@ -41,9 +41,16 @@ export const About = () => {
           </div>
 
           <ul className="grid content-start gap-x-10 sm:grid-cols-2">
-            {highlights.map(({ icon: Icon, key }) => (
-              <li key={key} className="reveal group border-t border-border py-6">
-                <Icon className="lift mb-4 h-7 w-7 text-primary" strokeWidth={1.6} />
+            {highlights.map(({ icon: Icon, key }, index) => (
+              <li
+                key={key}
+                style={{ "--i": index % 2 }}
+                className="reveal group border-t border-border py-6"
+              >
+                <Icon
+                  className="sketch lift mb-4 h-7 w-7 text-primary"
+                  strokeWidth={1.6}
+                />
                 <h3 className="text-lg font-semibold">
                   {t(`about.highlights.${key}.title`)}
                 </h3>

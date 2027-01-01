@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/Button";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
-const navLinks = ["about", "projects", "experience", "testimonials", "faq"];
+const navLinks = ["stack", "about", "projects", "experience", "testimonials", "faq"];
 
 const ThemeToggle = ({ theme, onToggle }) => {
   const label = `Switch to ${theme === "dark" ? "light" : "dark"} mode`;
@@ -27,12 +27,17 @@ export const Navbar = () => {
   const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const progressRef = useRef(null);
   const [theme, setTheme] = useState(
     () => document.documentElement.dataset.theme || "dark",
   );
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+      const range = document.documentElement.scrollHeight - window.innerHeight;
+      progressRef.current.style.transform = `scaleX(${range > 0 ? Math.min(window.scrollY / range, 1) : 0})`;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -43,7 +48,7 @@ export const Navbar = () => {
     localStorage.setItem("portfolio-theme", theme);
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#121416" : "#ffffff");
+      ?.setAttribute("content", theme === "dark" ? "#08191d" : "#ffffff");
   }, [theme]);
 
   useEffect(() => {
@@ -80,7 +85,7 @@ export const Navbar = () => {
             <a
               key={id}
               href={`#${id}`}
-              className="underline-draw mx-4 py-2 text-[15px] font-medium text-muted-foreground hover:text-foreground"
+              className="underline-draw mx-3 whitespace-nowrap xl:mx-4 py-2 text-[15px] font-medium text-muted-foreground hover:text-foreground"
             >
               {t(`nav.${id}`)}
             </a>
@@ -115,12 +120,13 @@ export const Navbar = () => {
           className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-y border-border bg-background lg:hidden"
         >
           <div className="shell flex flex-col py-4">
-            {navLinks.map((id) => (
+            {navLinks.map((id, index) => (
               <a
                 key={id}
+                style={{ "--i": index }}
                 href={`#${id}`}
                 onClick={closeMenu}
-                className="border-b border-border py-3.5 text-lg font-medium"
+                className="rise border-b border-border py-3.5 text-lg font-medium"
               >
                 {t(`nav.${id}`)}
               </a>
@@ -131,6 +137,11 @@ export const Navbar = () => {
           </div>
         </div>
       )}
+      <span
+        ref={progressRef}
+        aria-hidden="true"
+        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-primary [transform:scaleX(0)]"
+      />
     </header>
   );
 };

@@ -50,7 +50,7 @@ export const Projects = () => {
   const { t } = useTranslation();
 
   return (
-    <section id="projects" className="section bg-surface">
+    <section id="projects" className="section section-tint">
       <div className="shell">
         <SectionHeading
           label={t("projects.label")}
@@ -60,13 +60,14 @@ export const Projects = () => {
         />
 
         <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
-          {projects.map((project) => {
+          {projects.map((project, index) => {
             const title = t(`projects.items.${project.key}.title`);
 
             return (
               <article
                 key={project.key}
-                className="reveal trace group flex flex-col overflow-hidden rounded-lg bg-card"
+                style={{ "--i": index % 2 }}
+                className="reveal trace spot group flex flex-col overflow-hidden rounded-lg bg-card"
               >
                 <div className="aspect-[2/1] overflow-hidden border-b border-border">
                   <img
@@ -76,7 +77,7 @@ export const Projects = () => {
                     alt={title}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="unveil h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
 

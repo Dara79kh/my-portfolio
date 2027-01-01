@@ -1,6 +1,7 @@
 const km = {
   translation: {
     nav: {
+      stack: "បច្ចេកវិទ្យា",
       about: "អំពីខ្ញុំ",
       projects: "គម្រោង",
       experience: "បទពិសោធន៍",
@@ -14,6 +15,25 @@ const km = {
       english: "អង់គ្លេស",
       khmer: "ខ្មែរ",
       chinese: "ចិន",
+    },
+
+    stack: {
+      interface: {
+        title: "ផ្ទៃប្រើប្រាស់",
+        description: "អ្វីដែលអ្នកប្រើមើលឃើញ និងប្រើផ្ទាល់។",
+      },
+      services: {
+        title: "សេវាកម្ម",
+        description: "តក្កវិជ្ជា និងការផ្ញើសារនៅខាងក្រោយ។",
+      },
+      data: {
+        title: "ទិន្នន័យ និង AI",
+        description: "កន្លែងរក្សាទុក និងប្រើប្រាស់ព័ត៌មាន។",
+      },
+      delivery: {
+        title: "ការដាក់ឱ្យប្រើប្រាស់",
+        description: "របៀបបញ្ចេញ និងរក្សាឱ្យប្រព័ន្ធដំណើរការ។",
+      },
     },
 
     hero: {

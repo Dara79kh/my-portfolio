@@ -27,12 +27,16 @@ export const FAQ = () => {
         />
 
         <div>
-          <div className="border-b border-border">
-            {faqs.map((key) => {
+          <div className="draw border-b border-border">
+            {faqs.map((key, index) => {
               const isOpen = openKey === key;
 
               return (
-                <div key={key} className="border-t border-border">
+                <div
+                  key={key}
+                  style={{ "--i": index }}
+                  className="enter border-t border-border"
+                >
                   <h3>
                     <button
                       type="button"

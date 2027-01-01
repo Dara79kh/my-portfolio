@@ -1,6 +1,7 @@
 const zh = {
   translation: {
     nav: {
+      stack: "技术栈",
       about: "关于我",
       projects: "项目",
       experience: "经历",
@@ -14,6 +15,25 @@ const zh = {
       english: "英语",
       khmer: "高棉语",
       chinese: "中文",
+    },
+
+    stack: {
+      interface: {
+        title: "界面",
+        description: "用户看到并使用的部分。",
+      },
+      services: {
+        title: "服务",
+        description: "背后的业务逻辑与消息通信。",
+      },
+      data: {
+        title: "数据与 AI",
+        description: "信息的存储与运用。",
+      },
+      delivery: {
+        title: "交付",
+        description: "如何发布并保持稳定运行。",
+      },
     },
 
     hero: {
